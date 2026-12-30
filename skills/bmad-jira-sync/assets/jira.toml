@@ -1,0 +1,42 @@
+# Jira settings for bmad-jira-sync and bmad-jira-bug. Goes to _bmad/custom/jira.toml and is committed.
+# No token here: credentials come from JIRA_EMAIL and JIRA_API_TOKEN, or from the git-ignored credentials_file.
+
+[jira]
+site = "https://your-team.atlassian.net"   # Jira Cloud
+project = "ABC"                            # project key
+
+# Sync only: the one initiative this Jira project mirrors, by its folder name in BMad's output folder.
+# A second initiative or repository needs a Jira project of its own, because ticket numbers repeat.
+initiative = "initiative-example"
+
+# credentials_file = "jira.txt"
+# repo_name = "Example"                    # shown in issue footers; default: BMad's project name
+# mask_domains = ["example.com"]           # host names replaced by [host] before text leaves the repo
+# exclude_titles = ['Epic \d+ checklist']  # whole-title patterns: tickets never sent; `prune` deletes them
+# unattended_env = ["CI"]                  # refuse to run when one of these is "1" (BMAD_UNATTENDED always counts)
+
+# BMad status -> Jira status. Every status named here must exist in the project. A board with only
+# To Do, In Progress and Done can map several to one, such as built = "In Progress".
+[jira.status]
+draft = "To Do"            # also the status a new issue starts in
+ready-for-dev = "To Do"
+in-progress = "In Progress"
+in-review = "In Review"
+built = "In Review"
+blocked = "Blocked"
+done = "Done"
+dropped = "Dropped"
+
+# BMad ticket type -> Jira work type.
+[jira.types]
+epic = "Epic"
+story = "Story"
+bug = "Bug"
+spike = "Task"
+
+# Read by bmad-jira-bug: what a triager must know here, in plain sentences.
+[triage]
+facts = [
+  # "Testers report from the staging site; reproduce on http://localhost:3000.",
+  # "Write replies in the reporter's language.",
+]

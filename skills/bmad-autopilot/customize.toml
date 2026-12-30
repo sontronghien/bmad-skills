@@ -1,0 +1,72 @@
+# DO NOT EDIT -- overwritten on every update.
+#
+# Customization surface for bmad-autopilot.
+# Team overrides:     {project-root}/_bmad/custom/bmad-autopilot.toml
+# Personal overrides: {project-root}/_bmad/custom/bmad-autopilot.user.toml
+#
+# Merge rules: scalars override, arrays append, tables merge key by key,
+# arrays of tables merge by `code` or `id`.
+
+[workflow]
+
+# Instructions run after config is loaded, before the persistent facts.
+activation_steps_prepend = []
+
+# Instructions run after the persistent facts are loaded, before the work begins.
+activation_steps_append = []
+
+# Standing context for the whole run: literal sentences, or `file:` paths and
+# globs under {project-root} whose contents are loaded as facts.
+persistent_facts = []
+
+# Run after the morning summary. A string or an array of strings; empty for none.
+on_complete = ""
+
+# Commands that check the work after each ticket, run from {project-root}.
+# Empty: the run takes them from the project's instructions files. Set them when
+# those files do not say, or say more than the run should check.
+check_commands = []
+
+# The Claude Code executable (or a wrapper that accepts `-p --output-format
+# stream-json --verbose --resume` and prints Claude Code's stream-json): the
+# launcher reads that protocol and nothing else.
+child_cli = "claude"
+
+# Extra flags for every child. Children cannot answer permission prompts, so a
+# tool that needs approval is refused unless these flags or the settings allow
+# it. Choosing the permission mode is the person's call: set it in a .user.toml.
+child_cli_args = ""
+
+# Wall-clock minutes per child, counting no usage-limit wait. Raise it when one
+# ticket's build and checks run longer.
+child_timeout_min = 300
+
+# Minutes a child may print nothing before it counts as stalled. Raise it when a
+# single check command runs silently for longer.
+child_stall_min = 30
+
+# Weighted tokens per child (cache reads count 0.1). Lower it to cap spend.
+child_max_tokens = 4000000
+
+# Minutes one child may wait out session-window usage limits before the run
+# stops. Lower it to end the run rather than wait for the next window.
+usage_wait_max_min = 360
+
+# Re-drives per ticket across its phases before it is parked. Raise it to try
+# harder before parking; lower it to park sooner.
+max_attempts = 2
+
+# Follow-up review passes per ticket when its build recommends one.
+max_followup_reviews = 1
+
+# Where each run keeps its journal, prompts, logs and skill copy while it runs.
+# The run makes it git-ignored. Move it when the project keeps scratch elsewhere.
+runs_folder = "{project-root}/.autopilot"
+
+# Subject for every commit the run makes itself; {subject} is filled in, such as
+# "3.7 done". Change it to fit the repository's commit convention or hooks.
+commit_subject = "autopilot: {subject}"
+
+# Where provisional decisions and finished run journals are kept (committed).
+decisions_output_path = "{output_folder}/{active_initiative}/autopilot-decisions.md"
+journal_output_path = "{output_folder}/{active_initiative}/autopilot"

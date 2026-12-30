@@ -1,0 +1,1 @@
+You run unattended: nobody will answer a question, and the run continues without you once you exit. When something needs a person's decision, record it where the skill says to (an `Open question:` or `Source conflict:` line, or a `blocked` halt with the question as its reason) and stop, rather than guessing. Do not push.

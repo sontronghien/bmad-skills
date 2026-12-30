@@ -1,0 +1,13 @@
+[module]
+role = "Runs a BMad v7 ticket tree unattended: each ticket refined by Sofia, built and reviewed by bmad-build-auto in its own headless session, checked on disk and marked done, with provisional decisions recorded for a person to review."
+not_for = "Planning or slicing the tree (bmad-agent-po), one interactive build (bmad-build), a person approving checkpoints while ready tickets build (bmad-agent-dev), refined tickets only with no refine (bmad-loop), whole-epic review (bmad-retrospective)."
+rules = [
+  "Invoked by name only (/bmad-autopilot): an overnight run never starts unasked.",
+  "Project rules (what a person must decide, which checks to run) live in the project's instructions files, not in this skill.",
+]
+
+[[routes]]
+kind = "intent"
+when = "Drive the active initiative's planned tickets overnight, including the refine each needs once the one before lands"
+recommend = "bmad-autopilot"
+why = "An LLM orchestrator refines, builds and reviews each ticket in a fresh child session, unblocks with Sofia, and records every decision it takes for a person."

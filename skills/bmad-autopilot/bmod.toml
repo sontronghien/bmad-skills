@@ -1,0 +1,23 @@
+# Both tables in one file: this folder is the autopilot module and its one skill.
+
+[bmod]
+code = "autopilot"
+version = "0.2.0"
+update_source = "github:sontronghien/bmad-skills/skills"
+required_skills = [
+  { skill = "bmad", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
+  { skill = "bmad-agent-po", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
+  { skill = "bmad-build-auto", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
+]
+pre_install_message = ""
+post_install_message = ""
+
+# Empty on purpose: the record is in this file, so the module's one skill is this folder.
+[skill]
+
+# Compact Turn-1 help metadata read by bmad knowledge.py --digest.
+[skill.help]
+phase = "implement"
+when = "Run the active initiative's tickets unattended overnight: refine, build, review, done"
+not_when = "One story to watch and steer (bmad-build); a person approving checkpoints while ready tickets build (bmad-agent-dev); refined tickets only, no refine (bmad-loop)"
+after = ["bmad-retrospective"]
